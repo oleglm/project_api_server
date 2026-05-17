@@ -67,10 +67,9 @@ cd project_api_server
 ```bash
 python -m venv venv
 ```
+Активируйте окружение:
 
-# Активируйте окружение:
-
-Windows: **venv\Scripts\activate**
+Windows: **.\venv\Scripts\activate**
 
 Mac/Linux: **source venv/bin/activate**
 

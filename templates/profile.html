@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-4">Профиль</h1>
+<div class="row g-4">
+    <div class="col-lg-6">
+        <h2 class="h5">Мои мероприятия</h2>
+        {% for event in my_events %}
+            <a class="list-group-item list-group-item-action border rounded mb-2" href="{{ url_for('event_detail', event_id=event.id) }}">
+                {{ event.title }} <span class="text-muted small">{{ event.event_date.strftime("%d.%m.%Y") }}</span>
+            </a>
+        {% else %}
+            <p class="text-muted">Вы еще не добавляли мероприятия.</p>
+        {% endfor %}
+    </div>
+    <div class="col-lg-6">
+        <h2 class="h5">Я участвую</h2>
+        {% for event in joined_events %}
+            <a class="list-group-item list-group-item-action border rounded mb-2" href="{{ url_for('event_detail', event_id=event.id) }}">
+                {{ event.title }} <span class="text-muted small">{{ event.event_date.strftime("%d.%m.%Y") }}</span>
+            </a>
+        {% else %}
+            <p class="text-muted">Вы пока никуда не записались.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

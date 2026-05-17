@@ -1,0 +1,69 @@
+body {
+    background: #f6f7f9;
+}
+
+.navbar-brand {
+    color: #1f2937;
+}
+
+.event-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.event-image,
+.detail-image {
+    width: 100%;
+    object-fit: cover;
+}
+
+.event-image {
+    height: 180px;
+}
+
+.detail-image {
+    min-height: 320px;
+    max-height: 460px;
+    border-radius: 8px;
+}
+
+.event-placeholder,
+.detail-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 600;
+}
+
+.event-placeholder {
+    height: 180px;
+}
+
+.detail-placeholder {
+    min-height: 320px;
+    border-radius: 8px;
+}
+
+.form-page {
+    max-width: 460px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.form-page.wide {
+    max-width: 760px;
+}
+
+.empty-state {
+    padding: 48px 24px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}

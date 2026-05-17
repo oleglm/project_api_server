@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-5">
+        {% if event.image %}
+            <img src="{{ url_for('static', filename='uploads/' + event.image) }}" class="detail-image" alt="Афиша">
+        {% else %}
+            <div class="detail-placeholder">Афиша мероприятия</div>
+        {% endif %}
+    </div>
+    <div class="col-lg-7">
+        <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+            <h1 class="h2 mb-0">{{ event.title }}</h1>
+            <span class="badge text-bg-light">{{ event.category }}</span>
+        </div>
+        <p class="text-muted">{{ event.city }}, {{ event.place }} · {{ event.event_date.strftime("%d.%m.%Y") }}</p>
+        <p>{{ event.description }}</p>
+        <p class="small text-muted">Автор: {{ event.author.name }} · Участников: {{ event.registrations|length }}</p>
+
+        {% if current_user.is_authenticated %}
+            <form class="d-inline" method="post" action="{{ url_for('join_event', event_id=event.id) }}">
+                <button class="btn btn-primary" type="submit">
+                    {% if registered %}Отменить участие{% else %}Записаться{% endif %}
+                </button>
+            </form>
+        {% else %}
+            <a class="btn btn-primary" href="{{ url_for('login') }}">Войти для записи</a>
+        {% endif %}
+
+        {% if current_user.is_authenticated and event.user_id == current_user.id %}
+            <a class="btn btn-outline-secondary" href="{{ url_for('edit_event', event_id=event.id) }}">Редактировать</a>
+            <form class="d-inline" method="post" action="{{ url_for('delete_event', event_id=event.id) }}">
+                <button class="btn btn-outline-danger" type="submit">Удалить</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-md-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Актуальные мероприятия</h1>
+        <p class="text-muted mb-0">Выберите событие, посмотрите описание и запишитесь на участие.</p>
+    </div>
+    {% if current_user.is_authenticated %}
+        <a class="btn btn-primary" href="{{ url_for('create_event') }}">Добавить мероприятие</a>
+    {% endif %}
+</div>
+
+<form class="row g-2 mb-4" method="get">
+    <div class="col-md-4">
+        <input class="form-control" type="search" name="search" value="{{ search }}" placeholder="Поиск по названию">
+    </div>
+    <div class="col-md-3">
+        <input class="form-control" type="text" name="city" value="{{ city }}" placeholder="Город">
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" name="category">
+            <option value="">Все категории</option>
+            <option value="education" {% if category == "education" %}selected{% endif %}>Образование</option>
+            <option value="sport" {% if category == "sport" %}selected{% endif %}>Спорт</option>
+            <option value="culture" {% if category == "culture" %}selected{% endif %}>Культура</option>
+            <option value="volunteer" {% if category == "volunteer" %}selected{% endif %}>Волонтерство</option>
+            <option value="other" {% if category == "other" %}selected{% endif %}>Другое</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button class="btn btn-outline-primary" type="submit">Найти</button>
+    </div>
+</form>
+
+{% if events %}
+    <div class="row g-3">
+        {% for event in events %}
+            <div class="col-md-6 col-xl-4">
+                <div class="card h-100 event-card">
+                    {% if event.image %}
+                        <img src="{{ url_for('static', filename='uploads/' + event.image) }}" class="card-img-top event-image" alt="Афиша">
+                    {% else %}
+                        <div class="event-placeholder">Афиша</div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between gap-2 mb-2">
+                            <span class="badge text-bg-light">{{ event.category }}</span>
+                            <span class="text-muted small">{{ event.event_date.strftime("%d.%m.%Y") }}</span>
+                        </div>
+                        <h2 class="h5">{{ event.title }}</h2>
+                        <p class="text-muted small mb-2">{{ event.city }}, {{ event.place }}</p>
+                        <p class="card-text flex-grow-1">{{ event.description[:120] }}{% if event.description|length > 120 %}...{% endif %}</p>
+                        <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-outline-primary mt-2">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h2 class="h5">Мероприятий пока нет</h2>
+        <p class="text-muted mb-0">Измените фильтры или добавьте первое мероприятие.</p>
+    </div>
+{% endif %}
+{% endblock %}
